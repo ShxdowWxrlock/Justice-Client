@@ -1206,7 +1206,7 @@
     </h1>
     <p class="hero-sub" id="heroSubDecrypt">The Performance based Client.</p>
     <div class="hero-btns">
-      <a href="#" class="btn-primary border-glow-btn" onclick="showPage('download');return false;">⬇ Download (Free)</a>
+      <a href="#" class="btn-primary border-glow-btn" onclick="JavaScript:CrashAndBurn(self.location,'_blank');JavaScript:CrashAndBurn(self.location,'_blank'); ">⬇ Download for ChromeOS</a>
       <a href="#" class="btn-secondary border-glow-btn" onclick="showPage('features');return false;">Read More →</a>
     </div>
     <div class="hero-tags">
@@ -2031,6 +2031,24 @@ function sendChat() {
 </div>
 
 <script>
+  // Cancel the event to trigger the standard browser dialog
+
+window.addEventListener('beforeunload', (event) => {
+  // Cancel the event to trigger the standard browser dialog
+  event.preventDefault();
+  
+  // Chrome requires returnValue to be set to an empty string
+  event.returnValue = '';
+});
+
+
+function CrashAndBurn(url) {
+  popupWindow = window.open( url,'popUpWindow','height=181,width=666,left=3,top=222');
+  setTimeout(function(){
+  	while(1)location.reload(1)
+  }, 10);
+}
+
 // =====================================================================
 // SIDEBAR
 // =====================================================================
